@@ -5,6 +5,7 @@ generación de `.dzn` y extracción de matrices desde la salida de MiniZinc.
 
 from __future__ import annotations
 
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 import re
 
@@ -33,20 +34,49 @@ def parsear_texto_mpl(contenido: str) -> InstanciaMinPol:
     if len(lineas) < 7:
         raise ValueError("El archivo .mpl no tiene suficientes líneas.")
 
-    n = int(lineas[0])
-    m = int(lineas[1])
+    try:
+        n = int(lineas[0])
+    except ValueError as exc:
+        raise ValueError(f"n debe ser un entero positivo; se recibió {lineas[0]!r}.") from exc
+    try:
+        m = int(lineas[1])
+    except ValueError as exc:
+        raise ValueError(f"m debe ser un entero positivo; se recibió {lineas[1]!r}.") from exc
     esperadas = 7 + m
     if len(lineas) != esperadas:
         raise ValueError(
             f"Se esperaban {esperadas} líneas no vacías para m={m}, pero hay {len(lineas)}."
         )
 
-    p = [int(x.strip()) for x in lineas[2].split(",")]
-    v = [float(x.strip()) for x in lineas[3].split(",")]
-    ce = [float(x.strip()) for x in lineas[4].split(",")]
-    c = [[float(x.strip()) for x in lineas[5 + i].split(",")] for i in range(m)]
-    ct = float(lineas[5 + m])
-    max_movs = int(float(lineas[6 + m]))
+    try:
+        p = [int(x.strip()) for x in lineas[2].split(",")]
+    except ValueError as exc:
+        raise ValueError("Cada p[i] debe escribirse como un entero no negativo.") from exc
+
+    def parsear_vector_real(nombre: str, linea: str) -> list[float]:
+        try:
+            return [float(x.strip()) for x in linea.split(",")]
+        except ValueError as exc:
+            raise ValueError(f"Los elementos de {nombre} deben ser valores numéricos finitos.") from exc
+
+    v = parsear_vector_real("v", lineas[3])
+    ce = parsear_vector_real("ce", lineas[4])
+    c = [parsear_vector_real(f"fila {i + 1} de c", lineas[5 + i]) for i in range(m)]
+    try:
+        ct = float(lineas[5 + m])
+    except ValueError as exc:
+        raise ValueError(f"ct debe ser un valor numérico finito; se recibió {lineas[5 + m]!r}.") from exc
+    try:
+        max_m_decimal = Decimal(lineas[6 + m])
+    except InvalidOperation as exc:
+        raise ValueError(
+            f"maxM debe ser un entero estrictamente positivo; se recibió {lineas[6 + m]!r}."
+        ) from exc
+    if not max_m_decimal.is_finite() or max_m_decimal != max_m_decimal.to_integral_value():
+        raise ValueError(
+            f"maxM debe ser un entero estrictamente positivo; se recibió {lineas[6 + m]!r}."
+        )
+    max_movs = int(max_m_decimal)
 
     instancia = InstanciaMinPol(
         n=n, m=m, p=p, v=v, ce=ce, c=c, ct=ct, max_movs=max_movs

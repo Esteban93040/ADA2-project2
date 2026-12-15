@@ -14,7 +14,29 @@ array[1..m] of float: v;         % v[i] in [0, 1]: valor real de la opinión i
 array[1..m] of float: ce;        % ce[i]: costo extra al mover hacia opinión i si p[i] == 0
 array[1..m, 1..m] of float: c;   % c[i,j]: costo base de mover 1 persona de i a j
 float: ct;                       % Presupuesto máximo permitido (costo total)
-int: maxM;                       % Máximo número de movimientos permitidos
+float: maxM;                     % Se valida que sea entero positivo; float permite emitir error descriptivo
+
+% ------------------------------------------------------------------------------
+% 1.1 VALIDACIÓN DE PARÁMETROS (se aplica también al ejecutar un .dzn directo)
+% ------------------------------------------------------------------------------
+constraint assert(n > 0, "n debe ser un entero positivo", true);
+constraint assert(m > 0, "m debe ser un entero positivo", true);
+constraint assert(forall(i in 1..m)(p[i] >= 0),
+    "Cada p[i] debe ser un entero no negativo", true);
+constraint assert(sum(i in 1..m)(p[i]) == n,
+    "La suma de p debe ser igual a n", true);
+constraint assert(forall(i in 1..m)(v[i] >= 0.0 /\ v[i] <= 1.0),
+    "Cada v[i] debe pertenecer al intervalo [0, 1] y ser finito", true);
+constraint assert(forall(i, j in 1..m)(c[i, j] >= 0.0 /\ c[i, j] < infinity),
+    "Cada c[i,j] debe ser no negativo y finito", true);
+constraint assert(forall(i in 1..m)(ce[i] >= 0.0 /\ ce[i] < infinity),
+    "Cada ce[i] debe ser no negativo y finito", true);
+constraint assert(ct >= 0.0 /\ ct < infinity,
+    "ct debe ser no negativo y finito", true);
+constraint assert(maxM > 0.0 /\ maxM < infinity /\ maxM == floor(maxM),
+    "maxM debe ser un entero estrictamente positivo", true);
+constraint assert(forall(i in 1..m)(c[i, i] == 0.0),
+    "La diagonal de c debe ser cero", true);
 
 % ------------------------------------------------------------------------------
 % 2. PARÁMETROS DERIVADOS

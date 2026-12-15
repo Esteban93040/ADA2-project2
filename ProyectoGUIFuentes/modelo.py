@@ -6,6 +6,8 @@ de la polarización y verificación formal de restricciones.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
+from numbers import Integral, Real
 from typing import Any
 
 
@@ -22,22 +24,71 @@ class InstanciaMinPol:
     ct: float               # Presupuesto máximo permitido (costo total)
     max_movs: int           # Número máximo de movimientos permitidos
 
+    def __post_init__(self) -> None:
+        # Una instancia construida directamente desde Python también debe ser válida.
+        self.validar()
+
     def validar(self) -> None:
-        """Verifica dimensiones, rangos y conservación inicial de población."""
-        if self.n <= 0 or self.m <= 0:
-            raise ValueError("n y m deben ser enteros positivos.")
+        """Verifica tipos, dimensiones, dominios y conservación de población."""
+        if isinstance(self.n, bool) or not isinstance(self.n, Integral) or self.n <= 0:
+            raise ValueError(f"n debe ser un entero positivo; se recibió {self.n!r}.")
+        if isinstance(self.m, bool) or not isinstance(self.m, Integral) or self.m <= 0:
+            raise ValueError(f"m debe ser un entero positivo; se recibió {self.m!r}.")
         if len(self.p) != self.m or len(self.v) != self.m or len(self.ce) != self.m:
-            raise ValueError("Los vectores p, v y ce deben tener longitud m.")
+            raise ValueError(
+                f"p, v y ce deben tener longitud m={self.m}; "
+                f"se recibieron {len(self.p)}, {len(self.v)} y {len(self.ce)} elementos."
+            )
+        for i, pi in enumerate(self.p, start=1):
+            if isinstance(pi, bool) or not isinstance(pi, Integral):
+                raise ValueError(f"p[{i}] debe ser un entero no negativo; se recibió {pi!r}.")
+            if pi < 0:
+                raise ValueError(f"p[{i}] debe ser no negativo; se recibió {pi!r}.")
         if sum(self.p) != self.n:
             raise ValueError(
                 f"La suma de p ({sum(self.p)}) debe ser igual a n ({self.n})."
             )
-        if any(pi < 0 for pi in self.p):
-            raise ValueError("Ningún valor en p puede ser negativo.")
         if len(self.c) != self.m or any(len(fila) != self.m for fila in self.c):
-            raise ValueError("La matriz de costos c debe tener dimensiones m x m.")
-        if self.ct < 0 or self.max_movs < 0:
-            raise ValueError("ct y maxM deben ser no negativos.")
+            raise ValueError(
+                f"c debe tener dimensiones m x m ({self.m}x{self.m}); "
+                "revise las filas y columnas de la matriz."
+            )
+
+        def validar_finito(nombre: str, valor: Any) -> float:
+            if isinstance(valor, bool) or not isinstance(valor, Real):
+                raise ValueError(f"{nombre} debe ser numérico y finito; se recibió {valor!r}.")
+            convertido = float(valor)
+            if not math.isfinite(convertido):
+                raise ValueError(f"{nombre} debe ser finito; se recibió {valor!r}.")
+            return convertido
+
+        for i, vi in enumerate(self.v, start=1):
+            valor = validar_finito(f"v[{i}]", vi)
+            if not 0.0 <= valor <= 1.0:
+                raise ValueError(f"v[{i}] debe pertenecer a [0, 1]; se recibió {vi!r}.")
+        for i, cei in enumerate(self.ce, start=1):
+            valor = validar_finito(f"ce[{i}]", cei)
+            if valor < 0:
+                raise ValueError(f"ce[{i}] debe ser no negativo; se recibió {cei!r}.")
+        for i, fila in enumerate(self.c, start=1):
+            for j, cij in enumerate(fila, start=1):
+                valor = validar_finito(f"c[{i},{j}]", cij)
+                if valor < 0:
+                    raise ValueError(f"c[{i},{j}] debe ser no negativo; se recibió {cij!r}.")
+                if i == j and valor != 0.0:
+                    raise ValueError(f"c[{i},{j}] debe ser 0; se recibió {cij!r}.")
+
+        ct = validar_finito("ct", self.ct)
+        if ct < 0:
+            raise ValueError(f"ct debe ser no negativo; se recibió {self.ct!r}.")
+        if (
+            isinstance(self.max_movs, bool)
+            or not isinstance(self.max_movs, Integral)
+            or self.max_movs <= 0
+        ):
+            raise ValueError(
+                f"maxM debe ser un entero estrictamente positivo; se recibió {self.max_movs!r}."
+            )
 
     def matriz_costos_unitarios(self) -> list[list[float]]:
         """Calcula el costo real unitario C_{i,j} incluyendo ce_j si p_j == 0."""
