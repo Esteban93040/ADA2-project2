@@ -5,10 +5,10 @@ Escuela de Ingeniería de Sistemas y Computación - Universidad del Valle
 ================================================================================
 
 INTEGRANTES DEL GRUPO:
-- [Esteban] - 
-- [Jaider] - 
-- [Kevin] - 
-- Juan Sebastian Oviedo Oviedo - 202510104
+Juan Sebastian Oviedo Oviedo - 2510104
+Kevin Andrés Girón Villegas - 2510102
+Esteban Andres Espinosa Aragon - 2610114
+Jaider Bermudez Giron - 2569453
 
 --------------------------------------------------------------------------------
 1. DESCRIPCIÓN DE LOS ARCHIVOS ENTREGADOS
