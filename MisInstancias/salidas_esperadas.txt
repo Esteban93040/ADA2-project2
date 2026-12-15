@@ -1,0 +1,91 @@
+================================================================================
+SALIDAS ESPERADAS (ÓPTIMAS) - MIS INSTANCIAS DE RETO (MinPol)
+Proyecto II - Análisis de Algoritmos II (Universidad del Valle)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. Archivo: instancia_1_consenso.mpl (n = 10, m = 3)
+--------------------------------------------------------------------------------
+Descripción: Caso pequeño con consenso alcanzable en opinión 3 y penalización ce_2.
+Polarización óptima:   0.000000
+Costo utilizado:       22.4000 / 23.0
+Movimientos usados:    8 / 8
+Distribución final p': [0, 0, 10]
+Mediana (índice 1..m): 3
+Matriz de traslados x_{i,j}:
+[0, 0, 4]
+[0, 0, 0]
+[0, 0, 6]
+
+--------------------------------------------------------------------------------
+2. Archivo: instancia_2_limite_movimientos.mpl (n = 30, m = 4)
+--------------------------------------------------------------------------------
+Descripción: Distribución bimodal simétrica con cuello de botella en maxM = 12.
+Polarización óptima:   7.400000
+Costo utilizado:       24.5000 / 100.0
+Movimientos usados:    12 / 12
+Distribución final p': [10, 13, 1, 6]
+Mediana (índice 1..m): 2
+Matriz de traslados x_{i,j}:
+[10, 0, 0, 0]
+[0, 5, 0, 0]
+[0, 5, 0, 0]
+[0, 3, 1, 6]
+(Nota: Existe una solución simétrica equivalente con polarización 7.4 y mediana 3).
+
+--------------------------------------------------------------------------------
+3. Archivo: instancia_3_vacias_estrategicas.mpl (n = 30, m = 5)
+--------------------------------------------------------------------------------
+Descripción: Población en los extremos con 3 opiniones vacías y costos extra asimétricos.
+Polarizacion optima: 9.000000
+Costo utilizado: 72.0000 / 75.0
+Movimientos usados: 24 / 25
+Distribucion final: [9, 0, 0, 0, 21]
+Mediana (indice original): [5]
+Matriz de traslados x:
+[9, 0, 0, 0, 6]
+[0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0]
+[0, 0, 0, 0, 15]
+
+--------------------------------------------------------------------------------
+4. Archivo: instancia_4_escala_media.mpl (n = 100, m = 7)
+--------------------------------------------------------------------------------
+Descripción: Escala intermedia asimétrica con desplazamiento crítico de mediana.
+Polarizacion optima: 24.050000
+Costo utilizado: 176.8000 / 180.0
+Movimientos usados: 65 / 65
+Distribucion final: [25, 2, 13, 10, 46, 0, 4]
+Mediana (indice original): [5]
+Matriz de traslados x:
+[25, 0, 0, 0, 0, 0, 0]
+[0, 2, 13, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 10, 0, 0, 0]
+[0, 0, 0, 0, 20, 0, 0]
+[0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 26, 0, 4]
+
+--------------------------------------------------------------------------------
+5. Archivo: instancia_5_gran_escala.mpl (n = 500, m = 10)
+--------------------------------------------------------------------------------
+Descripción: Instancia de estrés computacional (100 variables x_{i,j} y 100 z_{j,k}).
+Polarizacion optima: 131.750000
+Costo utilizado: 491.1000 / 600.0
+Movimientos usados: 250 / 250
+Distribucion final: [90, 0, 0, 100, 50, 50, 105, 0, 5, 100]
+Mediana (indice original): [6]
+Matriz de traslados x:
+[90, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 60, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 40, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 50, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 50, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 40, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[0, 0, 0, 0, 0, 0, 65, 0, 5, 0]
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 100]
+
+================================================================================
