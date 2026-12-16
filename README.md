@@ -6,7 +6,7 @@ Escuela de Ingeniería de Sistemas y Computación, Universidad del Valle<br>
 
 La aplicación resuelve instancias de MinPol con un modelo MiniZinc y permite consultar y verificar la solución desde una GUI o la línea de comandos.
 
-**Integrantes del grupo** (datos conservados del README anterior):
+**Integrantes del grupo**:
 
 - Juan Sebastian Oviedo Oviedo - 2510104
 - Kevin Andrés Girón Villegas - 2510102
