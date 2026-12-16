@@ -34,6 +34,8 @@ El código Python está dividido así, con una responsabilidad por archivo:
 - `modelo.py`: instancia MinPol, cálculo de polarización y verificación de resultados.
 - `archivos.py`: lectura y validación de `.mpl`, y conversión a `.dzn`.
 - `solvers.py`: invocación de MiniZinc y resolución alternativa mediante SciPy.
+- `validacion_aleatoria.py`: script de pruebas (no forma parte del flujo de la GUI) que contrasta `Proyecto.mzn` contra fuerza bruta en instancias pequeñas aleatorias, incluidas con `v` desordenado y un caso borde con `m = 1`.
+- `validacion_aleatoria_resultados.txt`: salida registrada de ese script (10 casos aleatorios + 1 borde; sin fallas).
 - `requirements.txt`: dependencias Python para la opción SciPy.
 
 ## 3. Requisitos, instalación y ejecución
@@ -83,6 +85,14 @@ minizinc --solver cbc Proyecto.mzn DatosProyecto.dzn
 ```
 
 La interfaz muestra la salida del solver y, si puede leer la matriz de traslados, presenta verificaciones de población, presupuesto y movimientos. Revisa también el estado final que imprime MiniZinc para determinar si la búsqueda terminó demostrando optimalidad.
+
+**Validación aleatoria (opcional, script de pruebas)**
+
+```powershell
+python ProyectoGUIFuentes/validacion_aleatoria.py
+```
+
+Contrasta el modelo MiniZinc (CBC) contra fuerza bruta en 10 instancias pequeñas aleatorias con semilla fija (algunas con `v` desordenado) y un caso borde con `m = 1`. Requiere MiniZinc en el PATH. Los resultados de la corrida registrada están en `ProyectoGUIFuentes/validacion_aleatoria_resultados.txt` (fallas = 0).
 
 ## 4. Formato de entrada `.mpl`
 
