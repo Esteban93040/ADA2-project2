@@ -1,0 +1,16 @@
+Validación aleatoria MinPol: MiniZinc (Proyecto.mzn/CBC) vs. fuerza bruta
+Semilla aleatoria: 7 (resultados reproducibles)
+
+caso0 m=3 n=4 v=[0.1, 0.5, 0.8] fuerza_bruta=0.0 modelo=0.0 OK
+caso1 m=2 n=7 v=[0.0, 0.8] fuerza_bruta=1.6 modelo=1.6 OK
+caso2 m=4 n=5 v=[0.1, 0.25, 0.4, 1.0] fuerza_bruta=0.0 modelo=0.0 OK
+caso3 m=4 n=12 v=[0.65, 0.25, 0.1, 1.0] fuerza_bruta=0.44999999999999996 modelo=0.45 OK
+caso4 m=2 n=4 v=[0.25, 0.65] fuerza_bruta=0.0 modelo=0.0 OK
+caso5 m=3 n=3 v=[0.5, 0.65, 1.0] fuerza_bruta=0.0 modelo=0.0 OK
+caso6 m=4 n=4 v=[0.4, 0.65, 0.8, 1.0] fuerza_bruta=0.0 modelo=0.0 OK
+caso7 m=3 n=3 v=[0.0, 0.4, 0.5] fuerza_bruta=0.0 modelo=0.0 OK
+caso8 m=3 n=8 v=[0.65, 0.8, 1.0] fuerza_bruta=0.30000000000000004 modelo=0.3 OK
+caso9 m=3 n=4 v=[0.65, 0.5, 0.0] fuerza_bruta=0.0 modelo=0.0 OK
+borde m=1 fuerza_bruta=0.0 modelo=0.0 OK
+
+Resumen: 10 casos aleatorios + 1 caso borde (m=1); fallas = 0
